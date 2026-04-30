@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family:Arial;
+  text-align:center;
+  background: linear-gradient(135deg,#ffd6e0,#fff);
+  overflow:hidden;
+}
+
+/* PAGE */
+.page {
+  display:none;
+  min-height:100vh;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  padding:30px;
+  animation:fade 1.2s ease;
+}
+.active {display:flex;}
+
+@keyframes fade {
+  from {opacity:0; transform:translateY(20px);}
+  to {opacity:1; transform:translateY(0);}
+}
+
+/* TEXT */
+.text {
+  font-size:18px;
+  line-height:1.7;
+  max-width:520px;
+}
+
+/* BUTTON */
+button {
+  display:none;
+  margin-top:25px;
+  padding:12px 25px;
+  border:none;
+  border-radius:20px;
+  background:#ff4d88;
+  color:white;
+  font-size:16px;
+}
+
+/* INPUT */
+input {
+  padding:10px;
+  border-radius:10px;
+  border:1px solid #ccc;
+  margin-top:15px;
+}
+
+/* LOVE HALUS */
+.heart {
+  position:fixed;
+  top:-10px;
+  font-size:18px;
+  opacity:0.6;
+  animation:fall linear infinite;
+}
+@keyframes fall {
+  to {transform:translateY(110vh);}
+}
+
+/* KUCING ROMANTIS (DIAM + NAFAS HALUS) */
+.cat {
+  position:fixed;
+  bottom:15px;
+  right:15px;
+  width:90px;
+  opacity:0.8;
+  animation:breath 3s ease-in-out infinite;
+}
+@keyframes breath {
+  0% {transform:scale(1);}
+  50% {transform:scale(1.05);}
+  100% {transform:scale(1);}
+}
+
+/* FOTO AKHIR */
+.foto {
+  width:200px;
+  border-radius:20px;
+  margin-top:20px;
+  box-shadow:0 5px 15px rgba(0,0,0,0.3);
+  animation:fade 2s ease;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 MUSIC -->
+<audio id="music" loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<!-- 🐱 KUCING LUCU (TENANG) -->
+<img class="cat" src="https://media.giphy.com/media/v6aOjy0Qo1fIA/giphy.gif">
+
+<div id="container"></div>
+
+<script>
+let nama = "";
+
+let pages = [
+"Halo apa kabar, sebelum perkenalkan ya saya Alfi 😁😁😁",
+"Aku mau kamu luangin waktu 1 menit aja gpp ya......",
+"",
+"Hi wiiiiii aku tau ini kamu, kamu udh makan belum hari ini? Kabarnya gimana? 😁😅",
+"Jangan bingung ya aku bikin ginian, lagi gabut doang kok, sekalian mw kasih liat kamu nih hehehehe 😅😅😅😅😅",
+"Aku seneng bisa kenal kamu kok, udah berapa lama ya aku sendiri lupa, dari awal kenal sampai sekarang, kalau dipikir-pikir lucu bngt sih kita 🤣🤣",
+"Suka duka kita lewatin bersama, canda tawa juga kita lewatin bersama, topan badai mendung pelangi cerah semua mua nya juga udah ya 😁",
+"Kamu bosen ga sama aku? Aku dari dulu selalu marah-marah, selalu bercanda bareng, aku ngeselin juga orangnya tau 😅😅",
+"Aku minta maaf ya klo ada bikin ga nyaman, aku ga ada niat gtu kok, cuma ingin berbagi kesenangan dan kebahagiaan aja sama kamu",
+"Aku ngeliat setiap perubahan dan perkembangan kamu. Kamu sekarang udh berubah banyak banget ya Dwi. Makin cantik makin pinter, makin ke arah yang positif, aku seneng juga kok negliatnya",
+"Aku sekarang cuma mw doain buat kamu kok, semoga kelak kedepannya segala urusan kamu kerjaan keluarga dll di lancarin yaaa.... 🤗🤗",
+"Semoga kamu dijauhi dari hal-hal negatif, dijauhi dari cowok-cowok yang rese yaaa, semoga kamu juga bisa jadi pribadi yang lebih baik lagi.....",
+"Semoga rejeki kamu juga di lancarin yaaa... Aku disini cuma bisa bantu kamu dan support kamu doang hehe 🤭",
+"Kalau ada apa-apa jangan takut atau malu ya bilang ke aku, aku selalu siap buat bantu kamu kok sebisa aku....",
+"Aku juga bisa jadi temen cerita dan temen gabut kamu kok.... Aku suka denger kamu cerita, klo kamu cerita aku bawaannya nahan ketawa terus, lucu dan suka dengernya 😂🤣",
+"Udah sih gatau lagi mw ngomong apa 🤣🤣🤣 pokoknya sehat-sehat yaaa, keluarga juga semua sehat-sehat rejeki di lancarin (Amin)",
+"Seneng ga kenal sama aku?",
+"Jangan bosan-bosan ya kenal aku",
+"Jangan cepet-cepet punya cowo yaaa 😭😭",
+"Terima kasih yaaaaa atas waktunya 🤗🤗🤗🤗🤗<br><img src='foto.jpg' class='foto'>"
+];
+
+let container = document.getElementById("container");
+let current = 0;
+
+pages.forEach((text,i)=>{
+  let div = document.createElement("div");
+  div.className="page";
+  if(i==0) div.classList.add("active");
+
+  if(i==2){
+    div.innerHTML = `
+      <div class="text">Isi dulu ya plis nama kamu 😊</div>
+      <input id="namaInput" placeholder="Nama kamu...">
+      <button onclick="saveNama()">Lanjut</button>
+    `;
+  } else {
+    div.innerHTML = `
+      <div class="text">${text}</div>
+      <button onclick="nextPage()">Lanjut</button>
+    `;
+  }
+
+  container.appendChild(div);
+});
+
+let allPages = document.querySelectorAll(".page");
+
+function showButton(){
+  let btn = allPages[current].querySelector("button");
+  btn.style.display="block";
+}
+
+function nextPage(){
+  allPages[current].classList.remove("active");
+  current++;
+
+  if(current < allPages.length){
+    allPages[current].classList.add("active");
+    setTimeout(showButton,6000);
+  }
+}
+
+// simpan nama
+function saveNama(){
+  nama = document.getElementById("namaInput").value || "Kamu";
+  pages[3] = `Hi ${nama} 😁 aku tau ini kamu, kamu udh makan belum hari ini? Kabarnya gimana? 😅`;
+  nextPage();
+}
+
+// musik start saat klik pertama
+document.body.addEventListener("click",()=>{
+  document.getElementById("music").play();
+},{once:true});
+
+// tombol awal
+setTimeout(showButton,6000);
+
+// love jatuh (pelan)
+setInterval(()=>{
+  let heart = document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.animationDuration=(4+Math.random()*3)+"s";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
